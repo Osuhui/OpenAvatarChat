@@ -6,7 +6,8 @@ readme = "README.md"
 requires-python = ">=3.11.7, <3.12"
 dependencies = [
     "aiohttp~=3.11.12",
-    "aiortc~=1.12.0",
+    "aiortc>=1.13.0",
+    "av>=16.0.0,<17.0.0",
     "dynaconf~=3.2.7",
     "fastapi[standard]~=0.115.12",
     "fastrtc",
@@ -22,7 +23,7 @@ dependencies = [
     "pydantic~=2.10.6",
     "pyyaml~=6.0.2",
     "scipy~=1.15.1",
-    "setuptools>=78.1.0",
+    "setuptools<60",
     "soundfile~=0.13.1",
     "starlette~=0.41.3",
     "tqdm~=4.67.1",
@@ -32,6 +33,7 @@ dependencies = [
     "torchvision",
     "torchaudio",
     "python-dotenv>=1.1.0",
+    "socksio>=1.0.0",
 ]
 
 [tool.uv.workspace]
@@ -65,4 +67,4 @@ url = "https://download.pytorch.org/whl/cu124"
 explicit = true
 
 [tool.uv]
-no-build-isolation-package = ["chumpy"]
+no-build-isolation-package = ["chumpy", "openai-whisper", "mmcv"]
