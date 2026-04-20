@@ -63,6 +63,9 @@ class HandlerLLM(HandlerBase, ABC):
             ChatDataType.CAMERA_VIDEO: HandlerDataInfo(
                 type=ChatDataType.CAMERA_VIDEO,
             ),
+            ChatDataType.SCREEN_VIDEO: HandlerDataInfo(
+                type=ChatDataType.SCREEN_VIDEO,
+            ),
         }
         outputs = {
             ChatDataType.AVATAR_TEXT: HandlerDataInfo(
@@ -106,7 +109,7 @@ class HandlerLLM(HandlerBase, ABC):
         output_definition = output_definitions.get(ChatDataType.AVATAR_TEXT).definition
         context = cast(LLMContext, context)
         text = None
-        if inputs.type == ChatDataType.CAMERA_VIDEO and context.enable_video_input:
+        if inputs.type in (ChatDataType.CAMERA_VIDEO, ChatDataType.SCREEN_VIDEO) and context.enable_video_input:
             context.current_image = inputs.data.get_main_data()
             return
         elif inputs.type == ChatDataType.HUMAN_TEXT:

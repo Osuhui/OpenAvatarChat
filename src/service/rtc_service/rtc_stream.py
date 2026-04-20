@@ -222,6 +222,13 @@ class RtcStream(AsyncAudioVideoStreamHandler):
                         message['data'],
                         loopback=True
                     )
+                elif message.get('type') == 'video_source':
+                    source = message.get('source')
+                    if source == 'screen':
+                        self.client_session_delegate.set_video_data_type(ChatDataType.SCREEN_VIDEO)
+                    else:
+                        self.client_session_delegate.set_video_data_type(ChatDataType.CAMERA_VIDEO)
+                    channel.send(json.dumps({'type': 'video_source_ack', 'source': source}))
                 # else:
 
                 # channel.send(json.dumps({"type": "chat", "unique_id": unique_id, "message": message}))

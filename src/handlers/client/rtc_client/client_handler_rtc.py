@@ -44,9 +44,13 @@ class RtcClientSessionDelegate(ClientSessionDelegate):
         self.input_data_definitions: Dict[EngineChannelType, DataBundleDefinition] = {}
         self.modality_mapping = {
             EngineChannelType.AUDIO: ChatDataType.MIC_AUDIO,
-            EngineChannelType.VIDEO: ChatDataType.CAMERA_VIDEO,
             EngineChannelType.TEXT: ChatDataType.HUMAN_TEXT,
         }
+        self.video_data_type = ChatDataType.CAMERA_VIDEO
+
+    def set_video_data_type(self, video_data_type: ChatDataType):
+        if video_data_type in (ChatDataType.CAMERA_VIDEO, ChatDataType.SCREEN_VIDEO):
+            self.video_data_type = video_data_type
 
     async def get_data(self, modality: EngineChannelType, timeout: Optional[float] = 0.1) -> Optional[ChatData]:
         data_queue = self.output_queues.get(modality)
@@ -68,7 +72,10 @@ class RtcClientSessionDelegate(ClientSessionDelegate):
         if self.data_submitter is None:
             return
         definition = self.input_data_definitions.get(modality)
-        chat_data_type = self.modality_mapping.get(modality)
+        if modality == EngineChannelType.VIDEO:
+            chat_data_type = self.video_data_type
+        else:
+            chat_data_type = self.modality_mapping.get(modality)
         if chat_data_type is None or definition is None:
             return
         data_bundle = DataBundle(definition)
@@ -267,6 +274,10 @@ class ClientHandlerRtc(ClientHandlerBase):
             ),
             ChatDataType.CAMERA_VIDEO: HandlerDataInfo(
                 type=ChatDataType.CAMERA_VIDEO,
+                definition=self.output_bundle_definitions[EngineChannelType.VIDEO]
+            ),
+            ChatDataType.SCREEN_VIDEO: HandlerDataInfo(
+                type=ChatDataType.SCREEN_VIDEO,
                 definition=self.output_bundle_definitions[EngineChannelType.VIDEO]
             ),
             ChatDataType.HUMAN_TEXT: HandlerDataInfo(

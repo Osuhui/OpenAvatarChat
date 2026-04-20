@@ -209,6 +209,9 @@ class HandlerS2SMiniCPM(HandlerBase, ABC):
             ChatDataType.CAMERA_VIDEO: HandlerDataInfo(
                 type=ChatDataType.CAMERA_VIDEO,
             ),
+            ChatDataType.SCREEN_VIDEO: HandlerDataInfo(
+                type=ChatDataType.SCREEN_VIDEO,
+            ),
         }
         outputs = {
             ChatDataType.AVATAR_AUDIO: HandlerDataInfo(
@@ -263,7 +266,7 @@ class HandlerS2SMiniCPM(HandlerBase, ABC):
         context = cast(MiniCPMContext, context)
         audio = None
         video = None
-        if inputs.type == ChatDataType.CAMERA_VIDEO:
+        if inputs.type in (ChatDataType.CAMERA_VIDEO, ChatDataType.SCREEN_VIDEO):
             video = inputs
         elif inputs.type == ChatDataType.HUMAN_AUDIO:
             audio = inputs.data.get_main_data()

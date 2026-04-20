@@ -801,6 +801,9 @@ class HandlerSeq2SeqQwenOmni(HandlerBase, ABC):
             ChatDataType.CAMERA_VIDEO: HandlerDataInfo(
                 type=ChatDataType.CAMERA_VIDEO,
             ),
+            ChatDataType.SCREEN_VIDEO: HandlerDataInfo(
+                type=ChatDataType.SCREEN_VIDEO,
+            ),
         }
 
         outputs = {
@@ -829,7 +832,7 @@ class HandlerSeq2SeqQwenOmni(HandlerBase, ABC):
         
         if inputs.type == ChatDataType.HUMAN_AUDIO:
             self._handle_audio_input(context, inputs)
-        elif inputs.type == ChatDataType.CAMERA_VIDEO and context.config.enable_video_input:
+        elif inputs.type in (ChatDataType.CAMERA_VIDEO, ChatDataType.SCREEN_VIDEO) and context.config.enable_video_input:
             self._handle_video_input(context, inputs)
         
 
