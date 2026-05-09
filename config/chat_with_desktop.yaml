@@ -1,0 +1,45 @@
+default:
+  logger:
+    log_level: "INFO"
+  chat_engine:
+    model_root: "models"
+    handler_search_path:
+      - "src/handlers"
+    handler_configs:
+      DesktopClient:
+        module: client/desktop_client/desktop_handler
+        camera_index: 0
+        input_sample_rate: 16000
+        output_sample_rate: 24000
+        fps: 30
+      SileroVad:
+        module: vad/silerovad/vad_handler_silero
+        speaking_threshold: 0.5
+        start_delay: 2048
+        end_delay: 5000
+        buffer_look_back: 5000
+        speech_padding: 512
+      SenseVoice:
+        enabled: True
+        module: asr/sensevoice/asr_handler_sensevoice
+        model_name: "iic/SenseVoiceSmall"
+      CosyVoice:
+        enabled: True
+        module: tts/cosyvoice/tts_handler_cosyvoice
+        model_name: "iic/CosyVoice-300M-SFT"
+        spk_id: "中文女"
+        sample_rate: 24000
+        process_num: 2
+      LLMOpenAICompatible:
+        enabled: True
+        module: llm/openai_compatible/llm_handler_openai_compatible
+        model_name: "qwen3-omni-flash"
+        enable_video_input: False
+        history_length: 20
+        system_prompt: "请你扮演一个 AI 助手，用简短的两三句对话来回答用户的问题，并在对话内容中加入合适的标点符号，不需要讨论标点符号相关的内容"
+        api_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+      LiteAvatar:
+        module: avatar/liteavatar/avatar_handler_liteavatar
+      ComputerControl:
+        module: computer_control/computer_control_handler
+        enabled: true

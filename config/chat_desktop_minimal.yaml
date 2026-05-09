@@ -1,0 +1,14 @@
+default:
+  logger:
+    log_level: "INFO"
+  chat_engine:
+    model_root: "models"
+    handler_search_path:
+      - "src/handlers"
+    handler_configs:
+      DesktopClient:
+        module: client/desktop_client/desktop_handler
+        camera_index: 0
+        input_sample_rate: 16000
+        output_sample_rate: 24000
+        fps: 30
